@@ -3,10 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Myopia Vision Simulator - Professional Eye Test</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Myopia Vision Simulator - Next-Gen Eye Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-soft: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-hard: 0 20px 60px rgba(0, 0, 0, 0.3);
+            --text-primary: #1a1a2e;
+            --text-secondary: #6c7293;
+            --accent-color: #ff6b6b;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -15,27 +28,91 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--primary-gradient);
             overflow: hidden;
-            color: #1a202c;
+            color: var(--text-primary);
             line-height: 1.6;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(79, 172, 254, 0.2) 0%, transparent 50%);
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
         }
 
         .main-container {
             display: flex;
             height: 100vh;
             position: relative;
+            z-index: 1;
         }
 
+        /* Advanced Glassmorphism Sidebar */
         .sidebar {
-            width: 350px;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(20px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            width: 380px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-soft);
             z-index: 100;
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--success-gradient);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
         }
 
         .sidebar.hidden {
@@ -43,32 +120,51 @@
         }
 
         .sidebar-header {
-            padding: 2rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 2.5rem 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 8px;
+            gap: 15px;
+            margin-bottom: 12px;
         }
 
-        .logo i {
-            font-size: 28px;
-            color: #667eea;
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--success-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4); }
+            100% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(79, 172, 254, 0.6); }
         }
 
         .logo h1 {
-            font-size: 24px;
-            font-weight: 700;
-            color: #1a202c;
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .subtitle {
-            color: #718096;
+            color: rgba(255, 255, 255, 0.8);
             font-size: 14px;
             font-weight: 500;
+            letter-spacing: 0.5px;
         }
 
         .sidebar-content {
@@ -77,16 +173,36 @@
             overflow-y: auto;
         }
 
+        /* Neumorphic Elements */
         .control-section {
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .control-section:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
         }
 
         .control-label {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-weight: 600;
-            color: #2d3748;
-            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 1.5rem;
             font-size: 16px;
+        }
+
+        .control-label i {
+            font-size: 18px;
+            color: #4facfe;
         }
 
         .slider-wrapper {
@@ -96,103 +212,164 @@
 
         .prescription-slider {
             width: 100%;
-            height: 8px;
-            border-radius: 8px;
-            background: linear-gradient(to right, #10b981, #f59e0b, #ef4444);
+            height: 12px;
+            border-radius: 10px;
+            background: linear-gradient(to right, 
+                #10b981 0%, 
+                #f59e0b 30%, 
+                #f97316 60%, 
+                #ef4444 100%);
             outline: none;
             -webkit-appearance: none;
             cursor: pointer;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .prescription-slider:hover {
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 20px rgba(79, 172, 254, 0.3);
         }
 
         .prescription-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 24px;
-            height: 24px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            background: white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.2),
+                inset 0 1px 3px rgba(255, 255, 255, 0.8),
+                inset 0 -1px 3px rgba(0, 0, 0, 0.1);
             cursor: pointer;
-            border: 3px solid #667eea;
+            border: 3px solid #4facfe;
+            transition: all 0.2s ease;
         }
 
-        .prescription-slider::-moz-range-thumb {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            cursor: pointer;
-            border: 3px solid #667eea;
+        .prescription-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
         }
 
         .slider-labels {
             display: flex;
             justify-content: space-between;
-            margin-top: 8px;
-            font-size: 12px;
-            color: #718096;
+            margin-top: 12px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
         }
 
         .prescription-value {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: var(--success-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            font-size: 28px;
-            font-weight: 700;
+            font-size: 32px;
+            font-weight: 900;
             text-align: center;
             margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(79, 172, 254, 0.5);
         }
 
         .prescription-description {
             text-align: center;
-            color: #4a5568;
+            color: rgba(255, 255, 255, 0.9);
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: 1.5rem;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
+        /* Advanced Button Design */
         .test-vision-btn {
             width: 100%;
-            padding: 16px 24px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 18px 24px;
+            background: var(--success-gradient);
             color: white;
             border: none;
-            border-radius: 12px;
+            border-radius: 16px;
             font-size: 16px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .test-vision-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.5s;
+        }
+
+        .test-vision-btn:hover::before {
+            left: 100%;
         }
 
         .test-vision-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.6);
         }
 
+        .test-vision-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* Enhanced Info Card */
         .info-card {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
-            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
             padding: 1.5rem;
-            border: 1px solid rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--secondary-gradient);
         }
 
         .info-title {
-            font-weight: 600;
-            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
             margin-bottom: 12px;
             font-size: 16px;
         }
 
+        .info-title i {
+            color: #f093fb;
+        }
+
         .info-text {
-            color: #4a5568;
+            color: rgba(255, 255, 255, 0.8);
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .viewport {
@@ -207,165 +384,244 @@
             position: relative;
         }
 
-        .vision-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 50;
-            transition: all 0.5s ease;
-        }
-
+        /* Enhanced Top Bar */
         .top-bar {
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 80px;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+            height: 90px;
+            background: linear-gradient(to bottom, 
+                rgba(0, 0, 0, 0.8) 0%, 
+                rgba(0, 0, 0, 0.4) 50%,
+                transparent 100%);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 2rem;
             z-index: 200;
+            backdrop-filter: blur(10px);
         }
 
         .back-btn {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
             color: white;
             border: none;
-            padding: 12px 20px;
-            border-radius: 25px;
+            padding: 14px 24px;
+            border-radius: 30px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .back-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
         }
 
         .prescription-display {
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
             color: white;
-            padding: 12px 20px;
-            border-radius: 25px;
+            padding: 14px 24px;
+            border-radius: 30px;
             font-size: 16px;
-            font-weight: 600;
-            backdrop-filter: blur(10px);
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
         }
 
+        /* Advanced Reading Test */
         .reading-test-container {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 80%;
-            max-width: 1000px;
+            width: 85%;
+            max-width: 1200px;
             z-index: 100;
         }
 
         .text-line {
-            background: rgba(255, 255, 255, 0.95);
-            margin: 20px 0;
-            padding: 15px 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            margin: 25px 0;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
             position: relative;
-            transition: all 0.5s ease;
-            backdrop-filter: blur(10px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .text-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--success-gradient);
+            opacity: 0.8;
+        }
+
+        .text-line:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
         }
 
         .text-content {
-            font-size: 24px;
-            font-weight: 600;
-            color: #1a202c;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-primary);
             text-align: center;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
         .distance-badge {
             position: absolute;
-            right: 15px;
+            right: 20px;
             top: 50%;
             transform: translateY(-50%);
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: var(--success-gradient);
             color: white;
-            padding: 4px 12px;
-            border-radius: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
         }
 
+        /* Enhanced Loading Screen */
         .loading-overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--primary-gradient);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             color: white;
             z-index: 1000;
-            transition: opacity 0.5s ease;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-top: 3px solid white;
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid #4facfe;
+            border-right: 4px solid #00f2fe;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 20px;
+            animation: advancedSpin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes advancedSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
         }
 
         .loading-text {
-            font-size: 18px;
-            font-weight: 500;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            animation: fadeInOut 2s ease-in-out infinite;
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
         }
 
+        .loading-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Floating Action Elements */
         .sidebar-toggle {
             position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(255, 255, 255, 0.2);
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
             color: white;
             border: none;
-            width: 50px;
-            height: 50px;
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
-            font-size: 18px;
+            font-size: 20px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 150;
             display: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .sidebar-toggle:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1) rotate(90deg);
         }
 
+        /* Feature Highlight with Animation */
+        .feature-highlight {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px rgba(240, 147, 251, 0.4); }
+            100% { box-shadow: 0 0 40px rgba(240, 147, 251, 0.6); }
+        }
+
+        .feature-highlight h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .feature-highlight p {
+            font-size: 14px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
             .sidebar {
                 position: absolute;
                 height: 100%;
+                width: 100%;
+                max-width: 380px;
                 z-index: 200;
             }
             
@@ -374,68 +630,68 @@
                 align-items: center;
                 justify-content: center;
             }
+
+            .reading-test-container {
+                width: 95%;
+                padding: 0 10px;
+            }
+
+            .text-line {
+                margin: 15px 0;
+                padding: 15px 20px;
+            }
+
+            .text-content {
+                font-size: 20px;
+            }
         }
 
-        .feature-highlight {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            padding: 1rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-
-        .feature-highlight h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .feature-highlight p {
-            font-size: 13px;
-            opacity: 0.9;
-        }
-
-        /* Blur effects for different distances */
-        .blur-1 { filter: blur(0px); }
-        .blur-2 { filter: blur(0.5px); }
-        .blur-3 { filter: blur(1px); }
-        .blur-4 { filter: blur(2px); }
-        .blur-5 { filter: blur(3px); }
-        .blur-6 { filter: blur(5px); }
-        .blur-7 { filter: blur(8px); }
-        .blur-8 { filter: blur(12px); }
+        /* Advanced Blur Effects */
+        .blur-light { filter: blur(0.5px) brightness(0.98); }
+        .blur-medium { filter: blur(2px) brightness(0.95) contrast(0.98); }
+        .blur-heavy { filter: blur(5px) brightness(0.9) contrast(0.95); }
+        .blur-extreme { filter: blur(10px) brightness(0.8) contrast(0.9); }
     </style>
 </head>
 <body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
     <div class="main-container">
         <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo">
-                    <i class="fas fa-eye"></i>
-                    <h1>MyopiaTest</h1>
+                    <div class="logo-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div>
+                        <h1>VisionPro</h1>
+                        <p class="subtitle">Next-Gen Eye Simulator</p>
+                    </div>
                 </div>
-                <p class="subtitle">Professional Vision Simulator</p>
             </div>
             
             <div class="sidebar-content">
                 <div class="feature-highlight">
-                    <h3><i class="fas fa-graduation-cap"></i> Educational Tool</h3>
-                    <p>Experience how myopia affects daily reading and vision clarity</p>
+                    <h3><i class="fas fa-brain"></i> AI-Powered Vision</h3>
+                    <p>Experience cutting-edge myopia simulation with realistic blur progression and educational insights</p>
                 </div>
                 
                 <div class="control-section">
                     <label class="control-label">
-                        <i class="fas fa-glasses"></i> Prescription Strength
+                        <i class="fas fa-glasses"></i> Prescription Power
                     </label>
                     <div class="slider-wrapper">
                         <input type="range" id="prescription-slider" class="prescription-slider" 
                                min="0" max="80" value="0" step="5">
                         <div class="slider-labels">
-                            <span>Normal (0.0)</span>
-                            <span>Mild (-2.0)</span>
-                            <span>Moderate (-5.0)</span>
-                            <span>High (-8.0)</span>
+                            <span>Perfect</span>
+                            <span>Mild</span>
+                            <span>Moderate</span>
+                            <span>Severe</span>
                         </div>
                     </div>
                     <div class="prescription-value" id="prescription-display">0.00 D</div>
@@ -443,17 +699,16 @@
                 </div>
 
                 <button id="test-vision-btn" class="test-vision-btn">
-                    <i class="fas fa-eye"></i>
-                    Start Vision Test
+                    <i class="fas fa-rocket"></i>
+                    Launch Vision Test
                 </button>
 
                 <div class="info-card">
                     <div class="info-title">
-                        <i class="fas fa-info-circle"></i> About Myopia
+                        <i class="fas fa-lightbulb"></i> About Vision Science
                     </div>
                     <div class="info-text" id="info-content">
-                        Myopia (nearsightedness) makes distant objects appear blurry while close objects remain clear. 
-                        Use the slider to simulate different prescription strengths and click "Start Vision Test" to experience first-person vision.
+                        Myopia affects billions worldwide. Experience how different prescription strengths impact daily vision tasks through our advanced simulation technology.
                     </div>
                 </div>
             </div>
@@ -467,56 +722,79 @@
             <div id="scene-container">
                 <div class="loading-overlay" id="loading">
                     <div class="loading-spinner"></div>
-                    <div class="loading-text">Loading Vision Simulator...</div>
+                    <div class="loading-text">Initializing VisionPro</div>
+                    <div class="loading-subtitle">Advanced graphics loading...</div>
                 </div>
             </div>
-
-            <div class="vision-overlay" id="vision-overlay"></div>
         </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-        // Global variables
+        // Global variables with enhanced features
         let scene, camera, renderer, human, glasses, environment;
         let prescriptionStrength = 0;
         let isFirstPersonView = false;
         let thirdPersonCamera, firstPersonCamera;
         let animationId;
+        let particles = [];
 
-        // Prescription data for descriptions
+        // Enhanced prescription data
         const prescriptionData = {
-            0: { desc: "Perfect Vision", severity: "normal" },
-            0.5: { desc: "Very Mild Myopia", severity: "mild" },
-            1: { desc: "Mild Myopia", severity: "mild" },
-            1.5: { desc: "Mild Myopia", severity: "mild" },
-            2: { desc: "Moderate Myopia", severity: "moderate" },
-            2.5: { desc: "Moderate Myopia", severity: "moderate" },
-            3: { desc: "Moderate Myopia", severity: "moderate" },
-            3.5: { desc: "Moderate Myopia", severity: "moderate" },
-            4: { desc: "High Myopia", severity: "high" },
-            4.5: { desc: "High Myopia", severity: "high" },
-            5: { desc: "High Myopia", severity: "high" },
-            5.5: { desc: "Very High Myopia", severity: "very-high" },
-            6: { desc: "Very High Myopia", severity: "very-high" },
-            6.5: { desc: "Very High Myopia", severity: "very-high" },
-            7: { desc: "Severe Myopia", severity: "severe" },
-            7.5: { desc: "Severe Myopia", severity: "severe" },
-            8: { desc: "Severe Myopia", severity: "severe" }
+            0: { desc: "Perfect Vision", severity: "perfect", color: "#10b981" },
+            0.5: { desc: "Excellent Vision", severity: "excellent", color: "#059669" },
+            1: { desc: "Very Good Vision", severity: "very-good", color: "#16a34a" },
+            1.5: { desc: "Good Vision", severity: "good", color: "#65a30d" },
+            2: { desc: "Mild Myopia", severity: "mild", color: "#ca8a04" },
+            2.5: { desc: "Mild Myopia+", severity: "mild-plus", color: "#d97706" },
+            3: { desc: "Moderate Myopia", severity: "moderate", color: "#ea580c" },
+            3.5: { desc: "Moderate Myopia+", severity: "moderate-plus", color: "#dc2626" },
+            4: { desc: "High Myopia", severity: "high", color: "#dc2626" },
+            4.5: { desc: "High Myopia+", severity: "high-plus", color: "#b91c1c" },
+            5: { desc: "Very High Myopia", severity: "very-high", color: "#991b1b" },
+            5.5: { desc: "Severe Myopia", severity: "severe", color: "#7f1d1d" },
+            6: { desc: "Severe Myopia+", severity: "severe-plus", color: "#7f1d1d" },
+            6.5: { desc: "Extreme Myopia", severity: "extreme", color: "#450a0a" },
+            7: { desc: "Extreme Myopia+", severity: "extreme-plus", color: "#450a0a" },
+            7.5: { desc: "Critical Myopia", severity: "critical", color: "#450a0a" },
+            8: { desc: "Maximum Myopia", severity: "maximum", color: "#450a0a" }
         };
 
-        // Reading test content
+        // Enhanced reading content with more variety
         const readingContent = [
-            { text: "VISION TEST STARTING", distance: 1 },
-            { text: "CAN YOU READ THIS CLEARLY?", distance: 2 },
-            { text: "CHECKING MODERATE DISTANCE", distance: 3 },
-            { text: "TESTING READING ABILITY", distance: 5 },
-            { text: "DISTANT TEXT VISIBILITY", distance: 8 },
-            { text: "MAXIMUM DISTANCE CHECK", distance: 12 }
+            { text: "VISION CLARITY TEST INITIATED", distance: 1, size: "large" },
+            { text: "CAN YOU READ THIS TEXT CLEARLY?", distance: 2, size: "large" },
+            { text: "MODERATE DISTANCE READING CHECK", distance: 3, size: "medium" },
+            { text: "INTERMEDIATE VISION ASSESSMENT", distance: 5, size: "medium" },
+            { text: "DISTANT OBJECT RECOGNITION TEST", distance: 8, size: "small" },
+            { text: "MAXIMUM RANGE VISIBILITY CHECK", distance: 12, size: "small" }
         ];
 
-        // Initialize application
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 1;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = left + '%';
+                particle.style.animationDelay = delay + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize application with enhanced features
         function init() {
+            createParticles();
             setupScene();
             createHuman();
             createGlasses();
@@ -524,108 +802,140 @@
             setupControls();
             animate();
 
+            // Enhanced loading sequence
             setTimeout(() => {
                 document.getElementById('loading').style.opacity = '0';
                 setTimeout(() => {
                     document.getElementById('loading').style.display = 'none';
-                }, 500);
-            }, 2000);
+                }, 800);
+            }, 2500);
         }
 
         function setupScene() {
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x87CEEB);
+            
+            // Enhanced fog for depth
+            scene.fog = new THREE.Fog(0x87CEEB, 10, 50);
 
             const container = document.getElementById('scene-container');
             
-            // Third person camera
-            thirdPersonCamera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
-            thirdPersonCamera.position.set(2, 2, 4);
+            // Enhanced cameras
+            thirdPersonCamera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            thirdPersonCamera.position.set(3, 2.5, 5);
             thirdPersonCamera.lookAt(0, 1.6, 0);
             
-            // First person camera
             firstPersonCamera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
             firstPersonCamera.position.set(0, 1.65, 0);
             
             camera = thirdPersonCamera;
 
-            renderer = new THREE.WebGLRenderer({ antialias: true });
+            // Enhanced renderer
+            renderer = new THREE.WebGLRenderer({ 
+                antialias: true, 
+                alpha: true,
+                powerPreference: "high-performance"
+            });
             renderer.setSize(container.clientWidth, container.clientHeight);
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             renderer.setClearColor(0x87CEEB);
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.2;
             container.appendChild(renderer.domElement);
 
-            // Lighting
-            const ambientLight = new THREE.AmbientLight(0x404040, 0.7);
+            // Enhanced lighting
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.8);
             scene.add(ambientLight);
 
-            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
-            directionalLight.position.set(5, 10, 5);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+            directionalLight.position.set(8, 12, 6);
             directionalLight.castShadow = true;
-            directionalLight.shadow.mapSize.width = 2048;
-            directionalLight.shadow.mapSize.height = 2048;
+            directionalLight.shadow.mapSize.width = 4096;
+            directionalLight.shadow.mapSize.height = 4096;
+            directionalLight.shadow.camera.near = 0.5;
+            directionalLight.shadow.camera.far = 50;
             scene.add(directionalLight);
+
+            // Additional lights for better illumination
+            const pointLight1 = new THREE.PointLight(0x4facfe, 0.8, 10);
+            pointLight1.position.set(-5, 3, 2);
+            scene.add(pointLight1);
+
+            const pointLight2 = new THREE.PointLight(0xf093fb, 0.6, 8);
+            pointLight2.position.set(5, 2, -3);
+            scene.add(pointLight2);
         }
 
         function createHuman() {
             const humanGroup = new THREE.Group();
 
-            // Head
-            const headGeometry = new THREE.SphereGeometry(0.2, 20, 16);
-            const headMaterial = new THREE.MeshLambertMaterial({ color: 0xfdbcb4 });
-            const head = new THREE.Mesh(headGeometry, headMaterial);
-            head.position.y = 1.7;
+            // Enhanced materials
+            const skinMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xfdbcb4,
+                shininess: 30,
+                specular: 0x111111
+            });
+            
+            const clothMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x3498db,
+                shininess: 10
+            });
+
+            // Head with better geometry
+            const headGeometry = new THREE.SphereGeometry(0.22, 32, 24);
+            const head = new THREE.Mesh(headGeometry, skinMaterial);
+            head.position.y = 1.75;
             head.castShadow = true;
+            head.receiveShadow = true;
             humanGroup.add(head);
 
-            // Eyes
-            const eyeGeometry = new THREE.SphereGeometry(0.025, 12, 8);
-            const eyeMaterial = new THREE.MeshLambertMaterial({ color: 0x2c3e50 });
+            // Enhanced eyes
+            const eyeGeometry = new THREE.SphereGeometry(0.03, 16, 12);
+            const eyeMaterial = new THREE.MeshPhongMaterial({ color: 0x2c3e50 });
             
             const leftEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
-            leftEye.position.set(-0.06, 1.72, 0.15);
+            leftEye.position.set(-0.07, 1.77, 0.17);
             humanGroup.add(leftEye);
 
             const rightEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
-            rightEye.position.set(0.06, 1.72, 0.15);
+            rightEye.position.set(0.07, 1.77, 0.17);
             humanGroup.add(rightEye);
 
-            // Body
-            const bodyGeometry = new THREE.CylinderGeometry(0.3, 0.25, 1, 12);
-            const bodyMaterial = new THREE.MeshLambertMaterial({ color: 0x3498db });
-            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
-            body.position.y = 1.1;
+            // Enhanced body
+            const bodyGeometry = new THREE.CylinderGeometry(0.32, 0.28, 1.2, 16);
+            const body = new THREE.Mesh(bodyGeometry, clothMaterial);
+            body.position.y = 1.15;
             body.castShadow = true;
+            body.receiveShadow = true;
             humanGroup.add(body);
 
-            // Arms
-            const armGeometry = new THREE.CylinderGeometry(0.06, 0.06, 0.7, 8);
-            const armMaterial = new THREE.MeshLambertMaterial({ color: 0xfdbcb4 });
-
-            const leftArm = new THREE.Mesh(armGeometry, armMaterial);
-            leftArm.position.set(-0.35, 1.2, 0);
+            // Enhanced arms
+            const armGeometry = new THREE.CylinderGeometry(0.07, 0.07, 0.8, 12);
+            
+            const leftArm = new THREE.Mesh(armGeometry, skinMaterial);
+            leftArm.position.set(-0.4, 1.25, 0);
             leftArm.rotation.z = 0.3;
             leftArm.castShadow = true;
             humanGroup.add(leftArm);
 
-            const rightArm = new THREE.Mesh(armGeometry, armMaterial);
-            rightArm.position.set(0.35, 1.2, 0);
+            const rightArm = new THREE.Mesh(armGeometry, skinMaterial);
+            rightArm.position.set(0.4, 1.25, 0);
             rightArm.rotation.z = -0.3;
             rightArm.castShadow = true;
             humanGroup.add(rightArm);
 
-            // Legs
-            const legGeometry = new THREE.CylinderGeometry(0.1, 0.1, 1, 8);
-            const legMaterial = new THREE.MeshLambertMaterial({ color: 0x2c3e50 });
+            // Enhanced legs
+            const legGeometry = new THREE.CylinderGeometry(0.12, 0.12, 1.2, 12);
+            const legMaterial = new THREE.MeshPhongMaterial({ color: 0x2c3e50 });
 
             const leftLeg = new THREE.Mesh(legGeometry, legMaterial);
-            leftLeg.position.set(-0.12, 0.5, 0);
+            leftLeg.position.set(-0.15, 0.6, 0);
             leftLeg.castShadow = true;
             humanGroup.add(leftLeg);
 
             const rightLeg = new THREE.Mesh(legGeometry, legMaterial);
-            rightLeg.position.set(0.12, 0.5, 0);
+            rightLeg.position.set(0.15, 0.6, 0);
             rightLeg.castShadow = true;
             humanGroup.add(rightLeg);
 
@@ -636,40 +946,48 @@
         function createGlasses() {
             const glassesGroup = new THREE.Group();
 
-            // Frame
-            const frameGeometry = new THREE.TorusGeometry(0.1, 0.008, 8, 16);
-            const frameMaterial = new THREE.MeshLambertMaterial({ color: 0x2c3e50 });
+            // Enhanced frame material
+            const frameMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x2c3e50,
+                shininess: 60,
+                specular: 0x222222
+            });
 
+            // Enhanced frame
+            const frameGeometry = new THREE.TorusGeometry(0.11, 0.01, 8, 20);
+            
             const leftFrame = new THREE.Mesh(frameGeometry, frameMaterial);
-            leftFrame.position.set(-0.08, 1.72, 0.15);
+            leftFrame.position.set(-0.09, 1.77, 0.17);
             glassesGroup.add(leftFrame);
 
             const rightFrame = new THREE.Mesh(frameGeometry, frameMaterial);
-            rightFrame.position.set(0.08, 1.72, 0.15);
+            rightFrame.position.set(0.09, 1.77, 0.17);
             glassesGroup.add(rightFrame);
 
-            // Bridge
-            const bridgeGeometry = new THREE.CylinderGeometry(0.005, 0.005, 0.16, 6);
+            // Enhanced bridge
+            const bridgeGeometry = new THREE.CylinderGeometry(0.006, 0.006, 0.18, 8);
             const bridge = new THREE.Mesh(bridgeGeometry, frameMaterial);
-            bridge.position.set(0, 1.72, 0.15);
+            bridge.position.set(0, 1.77, 0.17);
             bridge.rotation.z = Math.PI / 2;
             glassesGroup.add(bridge);
 
-            // Lenses
-            const lensGeometry = new THREE.CircleGeometry(0.09, 20);
-            const lensMaterial = new THREE.MeshLambertMaterial({ 
+            // Enhanced lenses with reflections
+            const lensGeometry = new THREE.CircleGeometry(0.1, 24);
+            const lensMaterial = new THREE.MeshPhongMaterial({ 
                 color: 0xffffff, 
                 transparent: true, 
-                opacity: 0.2,
-                side: THREE.DoubleSide
+                opacity: 0.15,
+                side: THREE.DoubleSide,
+                shininess: 100,
+                specular: 0xffffff
             });
 
             const leftLens = new THREE.Mesh(lensGeometry, lensMaterial);
-            leftLens.position.set(-0.08, 1.72, 0.152);
+            leftLens.position.set(-0.09, 1.77, 0.172);
             glassesGroup.add(leftLens);
 
             const rightLens = new THREE.Mesh(lensGeometry, lensMaterial);
-            rightLens.position.set(0.08, 1.72, 0.152);
+            rightLens.position.set(0.09, 1.77, 0.172);
             glassesGroup.add(rightLens);
 
             glasses = glassesGroup;
@@ -677,30 +995,61 @@
         }
 
         function createEnvironment() {
-            // Ground
-            const groundGeometry = new THREE.PlaneGeometry(30, 30);
-            const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x8FBC8F });
+            // Enhanced ground with texture-like appearance
+            const groundGeometry = new THREE.PlaneGeometry(40, 40);
+            const groundMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x8FBC8F,
+                shininess: 5
+            });
             const ground = new THREE.Mesh(groundGeometry, groundMaterial);
             ground.rotation.x = -Math.PI / 2;
             ground.receiveShadow = true;
             scene.add(ground);
 
-            // Background objects
+            // Enhanced objects with better materials
             const objects = [];
             
-            // Colorful objects at different distances
             const objectData = [
-                { geometry: new THREE.BoxGeometry(0.3, 0.3, 0.3), color: 0xe74c3c, pos: [-2, 0.15, 2] },
-                { geometry: new THREE.SphereGeometry(0.2, 16, 16), color: 0xf39c12, pos: [1.5, 0.2, -3] },
-                { geometry: new THREE.ConeGeometry(0.15, 0.4, 8), color: 0x9b59b6, pos: [-1, 0.2, -5] },
-                { geometry: new THREE.CylinderGeometry(0.1, 0.1, 0.5, 8), color: 0x1abc9c, pos: [2, 0.25, -8] }
+                { 
+                    geometry: new THREE.BoxGeometry(0.4, 0.4, 0.4), 
+                    color: 0xe74c3c, 
+                    pos: [-2.5, 0.2, 2.5],
+                    metalness: 0.3,
+                    roughness: 0.7
+                },
+                { 
+                    geometry: new THREE.SphereGeometry(0.25, 20, 16), 
+                    color: 0xf39c12, 
+                    pos: [2, 0.25, -3.5],
+                    metalness: 0.1,
+                    roughness: 0.8
+                },
+                { 
+                    geometry: new THREE.ConeGeometry(0.2, 0.5, 12), 
+                    color: 0x9b59b6, 
+                    pos: [-1.5, 0.25, -6],
+                    metalness: 0.2,
+                    roughness: 0.6
+                },
+                { 
+                    geometry: new THREE.CylinderGeometry(0.15, 0.15, 0.6, 12), 
+                    color: 0x1abc9c, 
+                    pos: [2.5, 0.3, -9],
+                    metalness: 0.4,
+                    roughness: 0.5
+                }
             ];
 
             objectData.forEach(obj => {
-                const material = new THREE.MeshLambertMaterial({ color: obj.color });
+                const material = new THREE.MeshPhongMaterial({ 
+                    color: obj.color,
+                    shininess: 60,
+                    specular: 0x222222
+                });
                 const mesh = new THREE.Mesh(obj.geometry, material);
                 mesh.position.set(...obj.pos);
                 mesh.castShadow = true;
+                mesh.receiveShadow = true;
                 scene.add(mesh);
                 objects.push(mesh);
             });
@@ -740,16 +1089,21 @@
                 
                 prescriptionDesc.textContent = data.desc;
                 
-                // Update info content
-                if (prescriptionStrength === 0) {
-                    infoContent.textContent = 'Perfect vision allows clear focus at all distances. Objects appear sharp and detailed regardless of their distance from your eyes.';
-                } else if (prescriptionStrength <= 2) {
-                    infoContent.textContent = 'Mild myopia causes slight blurriness at distance while maintaining clear near vision. Reading and close work remain comfortable.';
-                } else if (prescriptionStrength <= 4) {
-                    infoContent.textContent = 'Moderate myopia significantly affects distance vision. Road signs, TV screens, and classroom boards appear blurry without correction.';
-                } else {
-                    infoContent.textContent = 'High myopia severely limits clear vision to very close objects. Only text within arm\'s reach remains sharp and readable.';
-                }
+                // Enhanced info content
+                const infoTexts = {
+                    0: 'Perfect 20/20 vision with crystal-clear focus at all distances. Objects appear sharp, detailed, and vibrant across your entire field of view.',
+                    1: 'Excellent vision with minimal blur at extreme distances. Daily activities remain completely comfortable and clear.',
+                    2: 'Mild myopia begins to affect distant objects. Street signs and distant text may appear slightly soft, but reading remains crystal clear.',
+                    4: 'Moderate myopia significantly impacts distance vision. Driving without correction becomes challenging, and distant faces appear blurry.',
+                    6: 'High myopia severely limits clear vision beyond arm\'s reach. Only close objects remain sharp, affecting independence and safety.',
+                    8: 'Severe myopia creates a very narrow zone of clear vision. Text must be held very close to be readable, impacting quality of life.'
+                };
+                
+                if (prescriptionStrength <= 1) infoContent.textContent = infoTexts[0];
+                else if (prescriptionStrength <= 2) infoContent.textContent = infoTexts[2];
+                else if (prescriptionStrength <= 4) infoContent.textContent = infoTexts[4];
+                else if (prescriptionStrength <= 6) infoContent.textContent = infoTexts[6];
+                else infoContent.textContent = infoTexts[8];
             }
         }
 
@@ -765,20 +1119,17 @@
 
         function enterFirstPersonView() {
             camera = firstPersonCamera;
-            document.getElementById('test-vision-btn').innerHTML = '<i class="fas fa-arrow-left"></i> Back to 3D View';
+            document.getElementById('test-vision-btn').innerHTML = '<i class="fas fa-arrow-left"></i> Return to Overview';
             
             // Hide 3D elements
             if (human) human.visible = false;
             if (glasses) glasses.visible = false;
             environment.forEach(obj => obj.visible = false);
             
-            // Create reading test interface
+            // Create enhanced reading test
             createReadingTest();
-            
-            // Add top bar
             addTopBar();
             
-            // Hide sidebar on mobile
             if (window.innerWidth <= 768) {
                 document.getElementById('sidebar').classList.add('hidden');
             }
@@ -786,18 +1137,16 @@
 
         function exitFirstPersonView() {
             camera = thirdPersonCamera;
-            document.getElementById('test-vision-btn').innerHTML = '<i class="fas fa-eye"></i> Start Vision Test';
+            document.getElementById('test-vision-btn').innerHTML = '<i class="fas fa-rocket"></i> Launch Vision Test';
             
             // Show 3D elements
             if (human) human.visible = true;
             if (glasses) glasses.visible = true;
             environment.forEach(obj => obj.visible = true);
             
-            // Remove reading test
             removeReadingTest();
             removeTopBar();
             
-            // Show sidebar
             document.getElementById('sidebar').classList.remove('hidden');
         }
 
@@ -810,7 +1159,7 @@
                 const textLine = document.createElement('div');
                 textLine.className = 'text-line';
                 textLine.innerHTML = `
-                    <div class="text-content">${item.text}</div>
+                    <div class="text-content" style="font-size: ${item.size === 'large' ? '28px' : item.size === 'medium' ? '24px' : '20px'}">${item.text}</div>
                     <div class="distance-badge">${item.distance}m</div>
                 `;
                 container.appendChild(textLine);
@@ -831,12 +1180,12 @@
             topBar.className = 'top-bar';
             
             const prescriptionText = prescriptionStrength === 0 ? 
-                'Normal Vision (0.00 D)' : 
+                'Perfect Vision (0.00 D)' : 
                 `Myopia (-${prescriptionStrength.toFixed(2)} D)`;
             
             topBar.innerHTML = `
                 <button class="back-btn" onclick="toggleView()">
-                    <i class="fas fa-arrow-left"></i> Exit Test
+                    <i class="fas fa-arrow-left"></i> Exit Vision Test
                 </button>
                 <div class="prescription-display">${prescriptionText}</div>
             `;
@@ -856,22 +1205,31 @@
             textLines.forEach((line, index) => {
                 const distance = readingContent[index].distance;
                 
-                // Calculate blur based on prescription and distance
+                // Enhanced blur calculation
                 let blurAmount = 0;
                 if (prescriptionStrength > 0) {
-                    // Blur increases more dramatically with distance for higher prescriptions
-                    blurAmount = Math.min(prescriptionStrength * distance * 0.3, 15);
+                    // More realistic blur progression
+                    const baseBlur = prescriptionStrength * 0.8;
+                    const distanceFactor = Math.pow(distance / 2, 1.3);
+                    blurAmount = Math.min(baseBlur * distanceFactor, 20);
                 }
                 
-                line.style.filter = `blur(${blurAmount}px)`;
+                // Apply enhanced blur effects
+                line.style.filter = `blur(${blurAmount}px) brightness(${Math.max(0.7, 1 - blurAmount * 0.02)})`;
                 
-                // Add visual feedback for blur level
-                if (blurAmount > 8) {
-                    line.style.opacity = '0.7';
-                } else if (blurAmount > 4) {
-                    line.style.opacity = '0.85';
+                // Enhanced visual feedback
+                if (blurAmount > 12) {
+                    line.style.opacity = '0.6';
+                    line.classList.add('blur-extreme');
+                } else if (blurAmount > 6) {
+                    line.style.opacity = '0.75';
+                    line.classList.add('blur-heavy');
+                } else if (blurAmount > 2) {
+                    line.style.opacity = '0.9';
+                    line.classList.add('blur-medium');
                 } else {
                     line.style.opacity = '1';
+                    line.classList.add('blur-light');
                 }
             });
         }
@@ -880,11 +1238,10 @@
             if (isFirstPersonView) {
                 updateTextBlur();
                 
-                // Update top bar prescription display
                 const prescriptionDisplay = document.querySelector('.prescription-display');
                 if (prescriptionDisplay) {
                     const prescriptionText = prescriptionStrength === 0 ? 
-                        'Normal Vision (0.00 D)' : 
+                        'Perfect Vision (0.00 D)' : 
                         `Myopia (-${prescriptionStrength.toFixed(2)} D)`;
                     prescriptionDisplay.textContent = prescriptionText;
                 }
@@ -894,36 +1251,41 @@
         function animate() {
             animationId = requestAnimationFrame(animate);
             
-            // Smooth animations
+            // Enhanced animations
             if (!isFirstPersonView && human) {
-                human.rotation.y = Math.sin(Date.now() * 0.0008) * 0.1;
+                human.rotation.y = Math.sin(Date.now() * 0.0005) * 0.15;
+                human.position.y = Math.sin(Date.now() * 0.002) * 0.02;
             }
             
             if (!isFirstPersonView && environment) {
                 environment.forEach((obj, index) => {
-                    obj.rotation.y += 0.005 * (index + 1);
+                    obj.rotation.y += 0.003 * (index + 1);
+                    obj.position.y = obj.position.y + Math.sin(Date.now() * 0.001 + index) * 0.001;
                 });
+            }
+            
+            // Enhanced camera movement in first person
+            if (isFirstPersonView && firstPersonCamera) {
+                firstPersonCamera.position.y = 1.65 + Math.sin(Date.now() * 0.001) * 0.015;
             }
             
             renderer.render(scene, camera);
         }
 
-        // Handle window resize
+        // Enhanced window resize handling
         window.addEventListener('resize', function() {
             const container = document.getElementById('scene-container');
             const aspect = container.clientWidth / container.clientHeight;
             
-            camera.aspect = aspect;
-            camera.updateProjectionMatrix();
-            thirdPersonCamera.aspect = aspect;
-            thirdPersonCamera.updateProjectionMatrix();
-            firstPersonCamera.aspect = aspect;
-            firstPersonCamera.updateProjectionMatrix();
+            [camera, thirdPersonCamera, firstPersonCamera].forEach(cam => {
+                cam.aspect = aspect;
+                cam.updateProjectionMatrix();
+            });
             
             renderer.setSize(container.clientWidth, container.clientHeight);
         });
 
-        // Start application
+        // Start the enhanced application
         init();
     </script>
 </body>
